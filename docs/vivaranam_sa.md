@@ -78,7 +78,7 @@ API टोकनम् पर्यावरणचरेषु एव तिष�
 
 ## सञ्चिकासंरचना
 
-प्रकल्पे एताः सञ्चिकाः सन्ति — app.py (Flask सेवकः, मुख्यप्रवेशबिन्दुः), index_builder.py (सूचकाङ्कनिर्माणसाधनम्), templates/index.html (एकपृष्ठजालाङ्गम्), static/style.css (दृश्यशैलीपत्रम्), data/gita.jsonl (मूलदत्तांशः), data/verses.json (प्रसंस्कृतश्लोककोशः), data/embeddings.pkl (सदिशसूचकाङ्कः), docs/vivaranam_sa.md (एतत् पत्रम्), README.md (हिन्दीविवरणम्), README_sa.md (संस्कृतसारांशः)।
+प्रकल्पे एताः सञ्चिकाः सन्ति — app.py (Flask सेवकः, मुख्यप्रवेशबिन्दुः), index_builder.py (सूचकाङ्कनिर्माणसाधनम्), templates/index.html (एकपृष्ठजालाङ्गम्), static/style.css (दृश्यशैलीपत्रम्), data/gita.jsonl (मूलदत्तांशः), data/verses.json (प्रसंस्कृतश्लोककोशः), data/embeddings.pkl (सदिशसूचकाङ्कः), docs/vivaranam_sa.md (एतत् पत्रम्), docs/vivaranam_sa.pdf (PDF प्रतिवेदनम्), docs/screenshot*.png (जालपृष्ठचित्राणि), README.md (संस्कृतसारांशः), README_hindi.md (हिन्दीविवरणम्)।
 
 ## उपसंहारः
 

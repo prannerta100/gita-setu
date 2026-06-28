@@ -1,5 +1,7 @@
 # गीता सेतु
 
+*भण्डार:* https://github.com/prannerta100/gita-setu
+
 भगवद्गीता पर आधारित प्रश्नोत्तर प्रणाली। आप हिन्दी या अंग्रेज़ी में प्रश्न पूछें, यह प्रणाली गीता के सबसे उपयुक्त श्लोक ढूँढती है और 22 आचार्यों की टीकाओं से उत्तर संकलित करती है।
 
 ## कैसे काम करता है
@@ -17,7 +19,7 @@
 
 ```bash
 # भण्डार प्राप्त करें
-git clone <repo-url>
+git clone https://github.com/prannerta100/gita-setu.git
 cd gita-setu
 
 # निर्भरताएँ स्थापित करें
@@ -57,8 +59,9 @@ gita-setu/
 │   ├── gita.jsonl      # मूल डेटासेट (HuggingFace से)
 │   ├── verses.json     # प्रसंस्कृत श्लोक + टीकाएँ
 │   └── embeddings.pkl  # सदिश सूचकांक
-├── README.md           # यह फ़ाइल (हिन्दी)
-└── README_sa.md        # संस्कृत में विवरण
+├── docs/               # विस्तृत विवरण (PDF + screenshots)
+├── README.md           # संस्कृत में विवरण
+└── README_hindi.md     # यह फ़ाइल (हिन्दी)
 ```
 
 ## प्रयुक्त प्रतिमान (Models)
