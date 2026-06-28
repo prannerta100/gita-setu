@@ -1,0 +1,215 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif;
+    background: #1a1a2e;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    font-size: 1.1rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #f5a623;
+    margin-bottom: 0.25rem;
+}
+
+header .subtitle {
+    color: #aaa;
+    font-size: 1.1rem;
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#ask-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#query {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #444;
+    background: #16213e;
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+#query:focus {
+    outline: none;
+    border-color: #f5a623;
+}
+
+#submit-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    background: #f5a623;
+    color: #1a1a2e;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+#submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#loading {
+    text-align: center;
+    padding: 2rem;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #333;
+    border-top-color: #f5a623;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#error {
+    background: #3d1515;
+    border: 1px solid #cc4444;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+#answer-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 600px) {
+    #answer-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+.answer-block {
+    background: #16213e;
+    border-radius: 8px;
+    padding: 1.25rem;
+    border: 1px solid #2a2a4a;
+}
+
+.answer-block h2 {
+    color: #f5a623;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.answer-text {
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+#citations-section {
+    margin-bottom: 2rem;
+}
+
+#citations-section h2,
+#verses-section h2 {
+    color: #f5a623;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.citation-card {
+    background: #0f3460;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-left: 3px solid #f5a623;
+}
+
+.citation-card .verse-ref {
+    color: #aaa;
+    font-size: 0.85rem;
+}
+
+.citation-card p {
+    margin-top: 0.4rem;
+    font-style: italic;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.verse-card {
+    background: #16213e;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    border: 1px solid #2a2a4a;
+}
+
+.verse-card summary {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.verse-card summary .score {
+    margin-left: auto;
+    color: #f5a623;
+    font-size: 0.85rem;
+}
+
+.verse-card .slok {
+    padding: 0.75rem 1rem;
+    background: #0d1b2a;
+    font-family: 'Noto Sans Devanagari', serif;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    color: #ffd700;
+}
+
+.verse-card .transliteration {
+    padding: 0.5rem 1rem;
+    color: #999;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.commentaries {
+    padding: 0.5rem 1rem 1rem;
+}
+
+.commentary {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    background: #0f3460;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}

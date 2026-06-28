@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>गीता सेतु — Gita Setu</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>गीता सेतु</h1>
+        <p class="subtitle">भगवद्गीता प्रश्नोत्तर — Ask the Gita — गीतां पृच्छतु</p>
+    </header>
+
+    <main>
+        <form id="ask-form">
+            <input type="text" id="query" placeholder="अपना प्रश्न पूछें / Ask your question / स्वप्रश्नं पृच्छतु" autocomplete="off" autofocus>
+            <button type="submit" id="submit-btn">पूछें / Ask / पृच्छतु</button>
+        </form>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>श्लोक खोज रहे हैं / Searching for verses / श्लोकाः अन्विष्यन्ते...</p>
+        </div>
+
+        <div id="error" class="hidden"></div>
+
+        <div id="results" class="hidden">
+            <section id="verses-section">
+                <h2>प्राप्त श्लोक / Retrieved Verses / प्राप्तश्लोकाः</h2>
+                <div id="verses-list"></div>
+            </section>
+
+            <section id="answer-section">
+                <div id="answer-english" class="answer-block">
+                    <h2>English</h2>
+                    <div class="answer-text"></div>
+                </div>
+                <div id="answer-hindi" class="answer-block">
+                    <h2>हिन्दी</h2>
+                    <div class="answer-text"></div>
+                </div>
+            </section>
+
+            <section id="citations-section">
+                <h2>उद्धरण / Citations / उद्धरणानि</h2>
+                <div id="citations-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+    const form = document.getElementById('ask-form');
+    const queryInput = document.getElementById('query');
+    const loading = document.getElementById('loading');
+    const error = document.getElementById('error');
+    const results = document.getElementById('results');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const query = queryInput.value.trim();
+        if (!query) return;
+
+        loading.classList.remove('hidden');
+        error.classList.add('hidden');
+        results.classList.add('hidden');
+        submitBtn.disabled = true;
+
+        try {
+            const resp = await fetch('/ask', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({query})
+            });
+
+            const data = await resp.json();
+
+            if (!resp.ok) {
+                throw new Error(data.error || 'Server error');
+            }
+
+            renderResults(data);
+        } catch (err) {
+            error.textContent = err.message;
+            error.classList.remove('hidden');
+        } finally {
+            loading.classList.add('hidden');
+            submitBtn.disabled = false;
+        }
+    });
+
+    function renderResults(data) {
+        const {answer, retrieved} = data;
+
+        document.querySelector('#answer-english .answer-text').textContent = answer.english;
+        document.querySelector('#answer-hindi .answer-text').textContent = answer.hindi;
+
+        const citList = document.getElementById('citations-list');
+        citList.innerHTML = '';
+        if (answer.citations && answer.citations.length) {
+            answer.citations.forEach(c => {
+                const card = document.createElement('div');
+                card.className = 'citation-card';
+                card.innerHTML = `
+                    <strong>${c.commentator}</strong> <span class="verse-ref">[${c.verse}]</span>
+                    <p>${c.relevant_excerpt}</p>
+                `;
+                citList.appendChild(card);
+            });
+        }
+
+        const verseList = document.getElementById('verses-list');
+        verseList.innerHTML = '';
+        retrieved.forEach(v => {
+            const card = document.createElement('details');
+            card.className = 'verse-card';
+            const score = (v.score * 100).toFixed(1);
+            card.innerHTML = `
+                <summary>
+                    <strong>${v.id}</strong> — अध्याय ${v.chapter}, श्लोक ${v.verse}
+                    <span class="score">${score}%</span>
+                </summary>
+                <pre class="slok">${v.slok}</pre>
+                <p class="transliteration">${v.transliteration}</p>
+            `;
+            verseList.appendChild(card);
+        });
+
+        results.classList.remove('hidden');
+    }
+    </script>
+</body>
+</html>
