@@ -154,7 +154,11 @@ def ask():
     if not query:
         return jsonify({"error": "Empty query"}), 400
 
-    retrieved = retrieve(query, TOP_K)
+    try:
+        retrieved = retrieve(query, TOP_K)
+    except Exception as e:
+        return jsonify({"error": f"Retrieval failed: {str(e)}"}), 502
+
     try:
         answer = synthesize(query, retrieved)
     except (json.JSONDecodeError, Exception) as e:

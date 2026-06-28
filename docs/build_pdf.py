@@ -79,6 +79,24 @@ strong {
     max-width: 100%;
     height: auto;
 }
+.appendix-title {
+    page-break-before: always;
+}
+.screenshot {
+    text-align: center;
+    margin: 16pt 0;
+}
+.screenshot img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+    border-radius: 4pt;
+}
+.screenshot .caption {
+    font-size: 9pt;
+    color: #666;
+    margin-top: 6pt;
+}
 """
 
 
@@ -136,12 +154,40 @@ def convert_mermaid_blocks(md_text: str) -> str:
     return re.sub(r"```mermaid\s*\n(.*?)```", replace_mermaid, md_text, flags=re.DOTALL)
 
 
+SCREENSHOTS = [
+    ("screenshot1.png", "प्राप्तश्लोकाः — Retrieved verses with similarity scores"),
+    ("screenshot2.png", "द्विभाषोत्तरम् — Bilingual answer (English & Hindi)"),
+    ("screenshot3.png", "उद्धरणानि — Citations from commentators"),
+]
+
+
+def build_appendix_html() -> str:
+    """Build appendix HTML with screenshot images embedded as data URIs."""
+    parts = ['<h2 class="appendix-title">परिशिष्टम् — Screenshots</h2>']
+    for filename, caption in SCREENSHOTS:
+        img_path = DOCS_DIR / filename
+        if not img_path.exists():
+            print(f"Warning: {filename} not found, skipping")
+            continue
+        img_data = img_path.read_bytes()
+        b64 = base64.b64encode(img_data).decode()
+        parts.append(
+            f'<div class="screenshot">'
+            f'<img src="data:image/png;base64,{b64}">'
+            f'<p class="caption">{caption}</p>'
+            f'</div>'
+        )
+    return "\n".join(parts)
+
+
 def build_pdf():
     md_text = MD_FILE.read_text(encoding="utf-8")
 
     md_text = convert_mermaid_blocks(md_text)
 
     html_body = markdown.markdown(md_text, extensions=["fenced_code", "tables"])
+
+    appendix_html = build_appendix_html()
 
     full_html = f"""<!DOCTYPE html>
 <html lang="sa">
@@ -151,6 +197,7 @@ def build_pdf():
 </head>
 <body>
 {html_body}
+{appendix_html}
 </body>
 </html>"""
 

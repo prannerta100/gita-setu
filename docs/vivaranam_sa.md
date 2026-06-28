@@ -1,5 +1,7 @@
 *इदं प्रतिवेदनं कृत्रिमबुद्धिसहायतया (AI-assisted) निर्मितम्।*
 
+*भण्डारः (Repository):* [https://github.com/prannerta100/gita-setu](https://github.com/prannerta100/gita-setu)
+
 # गीतासेतोः विस्तृतविवरणम्
 
 ## प्रस्तावना
